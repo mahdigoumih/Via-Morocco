@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destinations — ViaMorocco</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.dest-section { background: var(--parchment-dark); padding: 5rem 3rem; }
+.dest-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--parchment-deep); margin-top: 3.5rem; }
+.dest-card { position: relative; overflow: hidden; cursor: pointer; min-height: 300px; display: flex; align-items: flex-end; transition: transform 0.4s; }
+.dest-card.large { grid-column: span 2; min-height: 420px; }
+.dest-bg { position: absolute; inset: 0; transition: transform 0.6s; }
+.dest-card:hover .dest-bg { transform: scale(1.04); }
+.d1 { background: linear-gradient(160deg,#1A5C48,#0E2E22); }
+.d2 { background: linear-gradient(160deg,#245242,#122A1E); }
+.d3 { background: linear-gradient(160deg,#1E4A3A,#0A2218); }
+.d4 { background: linear-gradient(160deg,#2A6350,#153828); }
+.d5 { background: linear-gradient(160deg,#163826,#081810); }
+.d6 { background: linear-gradient(160deg,#1F5040,#0D2E20); }
+.d7 { background: linear-gradient(160deg,#234E3C,#0F2A1E); }
+.d8 { background: linear-gradient(160deg,#18422E,#081A10); }
+.dest-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(8,24,16,0.88) 0%, transparent 55%); }
+.dest-pat { position: absolute; inset: 0; opacity: 0.08; }
+.dest-content { position: relative; z-index: 2; padding: 2rem; width: 100%; }
+.dest-tag { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(200,230,220,0.5); display: block; margin-bottom: 6px; }
+.dest-name { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 300; color: var(--parchment); display: block; margin-bottom: 6px; }
+.dest-card.large .dest-name { font-size: 40px; }
+.dest-desc { font-size: 12px; color: rgba(200,230,220,0.5); line-height: 1.7; margin-bottom: 1rem; max-width: 400px; }
+.dest-arrow { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint-pale); opacity: 0; transition: opacity 0.3s; }
+.dest-card:hover .dest-arrow { opacity: 1; }
+
+.routes { background: var(--parchment); }
+.routes-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--parchment-dark); margin-top: 3.5rem; }
+.route { background: var(--parchment); padding: 2rem; transition: background 0.25s; position: relative; overflow: hidden; }
+.route::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: var(--mint); transform: scaleX(0); transform-origin: left; transition: transform 0.3s; }
+.route:hover { background: var(--mint-faint); }
+.route:hover::after { transform: scaleX(1); }
+.route-from-to { display: flex; align-items: center; gap: 12px; margin-bottom: 0.75rem; }
+.route-city { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--cedar); font-weight: 400; }
+.route-arrow { font-size: 16px; color: var(--mint); }
+.route-meta { display: flex; gap: 1.5rem; font-size: 11px; color: var(--text-muted); }
+.route-meta span { display: flex; align-items: center; gap: 5px; }
+
+.seasons { background: var(--mint-faint); }
+.seasons-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--mint-pale); margin-top: 3.5rem; }
+.season { background: var(--mint-faint); padding: 2rem 1.5rem; }
+.season-name { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: var(--cedar); font-weight: 400; margin-bottom: 0.5rem; }
+.season-months { font-size: 11px; color: var(--cedar-light); letter-spacing: 0.06em; margin-bottom: 1rem; }
+.season-desc { font-size: 12px; color: var(--text-muted); line-height: 1.8; }
+.season-tag { display: inline-block; margin-top: 1rem; font-size: 10px; padding: 3px 10px; border-radius: 20px; letter-spacing: 0.06em; }
+.best { background: var(--cedar); color: var(--parchment); }
+.good { background: var(--mint-pale); color: var(--cedar); }
+.avoid { background: var(--parchment-deep); color: var(--text-muted); }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress"></div>
+<nav id="nav" class="dark">
+  <a class="nav-logo" href="index.html"><span class="nav-wm"><span class="via">Via</span><span class="morocco">Morocco</span></span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="destinations.html" class="active">Destinations</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="book.html" class="nav-cta">Plan your trip</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-pat"><svg width="100%" height="100%" viewBox="0 0 900 500"><defs><pattern id="pp" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><circle cx="40" cy="40" r="18" fill="none" stroke="#F0EBE0" stroke-width="0.35"/><circle cx="40" cy="40" r="4" fill="#4DB88A" opacity="0.3"/></pattern></defs><rect width="900" height="500" fill="url(#pp)"/></svg></div>
+  <div class="page-hero-ov"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">Where we go</p>
+    <h1 class="page-title">12 destinations.<br><em>Every road covered.</em></h1>
+    <p class="page-sub">From the Atlantic coast to the Sahara, from imperial cities to Berber mountain villages — we've driven every route and know every stop worth making.</p>
+  </div>
+</div>
+
+<div class="dest-section reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">All destinations</p><h2 class="sec-title">Choose your<br><em>Morocco.</em></h2></div>
+    <p class="sec-intro">Every destination includes private transfers, local guides, and curated stops along the way.</p>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-card large reveal rd1"><div class="dest-bg d1"></div><svg class="dest-pat" viewBox="0 0 600 420"><defs><pattern id="dp1" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="18" fill="none" stroke="#F0EBE0" stroke-width="0.4"/></pattern></defs><rect width="600" height="420" fill="url(#dp1)"/></svg><div class="dest-overlay"></div><div class="dest-content"><span class="dest-tag">Imperial city · North</span><span class="dest-name">Marrakech</span><p class="dest-desc">The Red City — souks, riads, Jemaa el-Fna, and Atlas day trips. The heart of Morocco travel.</p><span class="dest-arrow">Explore Marrakech →</span></div></div>
+    <div class="dest-card reveal rd2"><div class="dest-bg d2"></div><div class="dest-overlay"></div><div class="dest-content"><span class="dest-tag">Ancient medina · North</span><span class="dest-name">Fès</span><p class="dest-desc">The world's largest living medieval city. 1,000 years unchanged.</p><span class="dest-arrow">Explore →</span></div></div>
+    <div class="dest-card reveal rd1"><div class="dest-bg d3"></div><div class="dest-overlay"></div><div class="dest-content"><span class="dest-tag">Desert · South-East</span><span class="dest-name">Sahara</span><p class="dest-desc">Erg Chebbi or Erg Chegaga. Dunes, stars, silence, and camelback at sunset.</p><span class="dest-arrow">Explore →</span></div></div>
+    <div class="dest-card reveal rd2"><div class="dest-bg d4"></div><div class="dest-overlay"></div><div class="dest-content"><span class="dest-tag">Mountain village · North</span><span class="dest-name">Chefchaouen</span><p class="dest-desc">The legendary blue city in the Rif Mountains.</p><span class="dest-arrow">Explore →</span></div></div>
+    <div class="dest-card reveal rd1"><div class="dest-bg d5"></div><div class="dest-overlay"></div><div class="dest-content"><span class="dest-tag">Atlantic coast · West</span><span class="dest-name">Essaouira</span><p class="dest-desc">Ramparts, Atlantic wind, argan oil, and incredible fish.</p><span class="dest-arrow">Explore →</span></div></div>
+    <div class="dest-card reveal rd2"><div class="dest-bg d6"></div><div class="dest-overlay"></div><div class="dest-content"><span class="dest-tag">Imperial city · North</span><span class="dest-name">Meknès</span><p class="dest-desc">Morocco's most underrated imperial city. Quieter, more authentic.</p><span class="dest-arrow">Explore →</span></div></div>
+    <div class="dest-card reveal rd1"><div class="dest-bg d7"></div><div class="dest-overlay"></div><div class="dest-content"><span class="dest-tag">Capital · Atlantic</span><span class="dest-name">Rabat</span><p class="dest-desc">Elegant, modern, largely untouched by mass tourism.</p><span class="dest-arrow">Explore →</span></div></div>
+    <div class="dest-card reveal rd2"><div class="dest-bg d8"></div><div class="dest-overlay"></div><div class="dest-content"><span class="dest-tag">Valley · South</span><span class="dest-name">Drâa Valley</span><p class="dest-desc">A 200km palm grove stretching to the Sahara. Kasbahs and oases.</p><span class="dest-arrow">Explore →</span></div></div>
+  </div>
+</div>
+
+<section class="routes reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">Popular routes</p><h2 class="sec-title">Most-booked<br><em>transfers.</em></h2></div>
+    <p class="sec-intro">All transfers are private, door-to-door, with optional curated stops along the way.</p>
+  </div>
+  <div class="routes-grid">
+    <div class="route reveal rd1"><div class="route-from-to"><span class="route-city">CMN Airport</span><span class="route-arrow">→</span><span class="route-city">Marrakech</span></div><div class="route-meta"><span>⏱ 2.5h drive</span><span>🚗 Private vehicle</span><span>✓ Flight tracking</span></div></div>
+    <div class="route reveal rd2"><div class="route-from-to"><span class="route-city">Marrakech</span><span class="route-arrow">→</span><span class="route-city">Sahara (Merzouga)</span></div><div class="route-meta"><span>⏱ 9h drive</span><span>🚙 4x4 available</span><span>✓ Stops included</span></div></div>
+    <div class="route reveal rd1"><div class="route-from-to"><span class="route-city">Fès</span><span class="route-arrow">→</span><span class="route-city">Chefchaouen</span></div><div class="route-meta"><span>⏱ 3h drive</span><span>🚗 Private vehicle</span><span>✓ Scenic route</span></div></div>
+    <div class="route reveal rd2"><div class="route-from-to"><span class="route-city">Marrakech</span><span class="route-arrow">→</span><span class="route-city">Essaouira</span></div><div class="route-meta"><span>⏱ 2.5h drive</span><span>🚗 Private vehicle</span><span>✓ Argan stop</span></div></div>
+    <div class="route reveal rd1"><div class="route-from-to"><span class="route-city">Casablanca</span><span class="route-arrow">→</span><span class="route-city">Fès</span></div><div class="route-meta"><span>⏱ 3.5h drive</span><span>🚗 Private vehicle</span><span>✓ Direct</span></div></div>
+    <div class="route reveal rd2"><div class="route-from-to"><span class="route-city">Marrakech</span><span class="route-arrow">→</span><span class="route-city">Atlas Mountains</span></div><div class="route-meta"><span>⏱ 1–3h drive</span><span>🚙 4x4 available</span><span>✓ Village visits</span></div></div>
+    <div class="route reveal rd1"><div class="route-from-to"><span class="route-city">Sahara</span><span class="route-arrow">→</span><span class="route-city">Aït Benhaddou</span></div><div class="route-meta"><span>⏱ 3h drive</span><span>🚙 4x4 available</span><span>✓ UNESCO stop</span></div></div>
+    <div class="route reveal rd2"><div class="route-from-to"><span class="route-city">Rabat</span><span class="route-arrow">→</span><span class="route-city">Chefchaouen</span></div><div class="route-meta"><span>⏱ 3.5h drive</span><span>🚗 Private vehicle</span><span>✓ Rif Mountains</span></div></div>
+  </div>
+</section>
+
+<section class="seasons reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">Best time to visit</p><h2 class="sec-title">When to come<br><em>to Morocco.</em></h2></div>
+    <p class="sec-intro">Morocco has distinct seasons. Here's when to visit each region.</p>
+  </div>
+  <div class="seasons-grid">
+    <div class="season reveal rd1"><div class="season-name">Spring</div><div class="season-months">March · April · May</div><p class="season-desc">The best time for most of Morocco. Mild temperatures, green Atlas valleys, roses blooming in Kelaat M'Gouna. Book early — it fills fast.</p><span class="season-tag best">Best season</span></div>
+    <div class="season reveal rd2"><div class="season-name">Summer</div><div class="season-months">June · July · August</div><p class="season-desc">Hot in the south and Sahara (40°C+). Coast and mountains are excellent. Essaouira and Chefchaouen are perfect summer destinations.</p><span class="season-tag good">Coast & mountains</span></div>
+    <div class="season reveal rd3"><div class="season-name">Autumn</div><div class="season-months">Sept · Oct · Nov</div><p class="season-desc">Second best season. Warm, uncrowded, and the Sahara is at its most photogenic. October is the sweet spot for the full Morocco circuit.</p><span class="season-tag best">Best season</span></div>
+    <div class="season reveal rd4"><div class="season-name">Winter</div><div class="season-months">Dec · Jan · Feb</div><p class="season-desc">Cool in the cities, snow in the Atlas, cold but beautiful in the Sahara. Fewer crowds. Excellent for Marrakech and southern routes.</p><span class="season-tag good">Low season gem</span></div>
+  </div>
+</section>
+
+<div class="cta-band reveal">
+  <div class="cta-band-bg"><svg width="100%" height="100%" viewBox="0 0 800 400"><defs><pattern id="cp" x="0" y="0" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M35 0L70 35L35 70L0 35Z" fill="none" stroke="#F0EBE0" stroke-width="0.3"/></pattern></defs><rect width="800" height="400" fill="url(#cp)"/></svg></div>
+  <div class="cta-band-inner">
+    <h2>Not sure where<br><em>to start?</em></h2>
+    <p>Tell us how you travel. We'll tell you where to go.</p>
+    <div class="cta-band-btns"><a href="book.html" class="btn-mint">Plan your route</a><a href="contact.html" class="btn-outline-parchment">Ask us directly</a></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-brand-name"><span class="via">Via</span><span class="morocco">Morocco</span></span><p>Private tours and transfers across Morocco. English-speaking guides, curated stops, door-to-door service.</p></div>
+    <div class="footer-col"><h4>Popular routes</h4><a href="destinations.html">CMN → Marrakech</a><a href="destinations.html">Marrakech → Sahara</a><a href="destinations.html">Fès → Chefchaouen</a><a href="destinations.html">All destinations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About us</a><a href="how-it-works.html">How it works</a><a href="about.html">Our guides</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:hello@viamorocco.com">hello@viamorocco.com</a><a href="contact.html">WhatsApp</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 ViaMorocco. All rights reserved.</p><p>viamorocco.com</p></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

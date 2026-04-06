@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How It Works — ViaMorocco</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.process { background: var(--parchment); }
+.proc-row { display: grid; grid-template-columns: 80px 1fr 1fr; gap: 3rem; align-items: start; padding: 3.5rem 0; border-bottom: 0.5px solid var(--parchment-dark); }
+.proc-row:last-child { border-bottom: none; }
+.proc-num { font-family: 'Cormorant Garamond', serif; font-size: 52px; font-weight: 300; color: var(--cedar); opacity: 0.15; line-height: 1; }
+.proc-main h3 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--cedar); font-weight: 400; margin-bottom: 1rem; }
+.proc-main p { font-size: 13px; color: var(--text-muted); line-height: 1.9; }
+.proc-tag { display: inline-block; margin-top: 1.5rem; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cedar-light); border: 0.5px solid var(--mint-pale); padding: 5px 14px; }
+.proc-detail-label { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cedar-light); margin-bottom: 1rem; display: block; }
+.proc-items { list-style: none; }
+.proc-items li { font-size: 12px; color: var(--text-muted); padding: 0.6rem 0; border-bottom: 0.5px solid var(--parchment-dark); display: flex; align-items: center; gap: 10px; }
+.proc-items li:last-child { border-bottom: none; }
+.proc-items li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--mint); flex-shrink: 0; }
+
+.services { background: var(--parchment-dark); }
+.svc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--parchment-deep); margin-top: 3.5rem; }
+.svc { background: var(--parchment-dark); padding: 2.5rem; transition: background 0.3s; }
+.svc:hover { background: var(--mint-faint); }
+.svc-n { font-size: 10px; letter-spacing: 0.1em; color: var(--cedar-light); margin-bottom: 1.5rem; display: block; }
+.svc-title { font-family: 'Cormorant Garamond', serif; font-size: 26px; color: var(--cedar); font-weight: 400; margin-bottom: 1rem; }
+.svc-desc { font-size: 13px; color: var(--text-muted); line-height: 1.9; margin-bottom: 1.5rem; }
+.svc-items { list-style: none; }
+.svc-items li { font-size: 12px; color: var(--text-muted); padding: 0.5rem 0; border-bottom: 0.5px solid var(--parchment-deep); display: flex; align-items: center; gap: 10px; }
+.svc-items li:last-child { border-bottom: none; }
+.svc-items li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--mint); flex-shrink: 0; }
+
+.promises { background: var(--cedar); }
+.promises-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; border: 0.5px solid rgba(200,230,220,0.15); margin-top: 3.5rem; }
+.promise { padding: 2.5rem 2rem; border-right: 0.5px solid rgba(200,230,220,0.12); }
+.promise:last-child { border-right: none; }
+.promise-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--parchment); margin-bottom: 0.75rem; font-weight: 400; }
+.promise-desc { font-size: 12px; color: var(--mint-pale); opacity: 0.55; line-height: 1.9; }
+
+.pricing { background: var(--parchment); }
+.pricing-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--parchment-deep); margin-top: 3.5rem; }
+.price-card { background: var(--parchment); padding: 2.5rem 2rem; }
+.price-card.feat { background: var(--cedar); }
+.price-tag { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cedar-light); margin-bottom: 1rem; display: block; }
+.price-card.feat .price-tag { color: var(--mint-pale); opacity: 0.6; }
+.price-name { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--cedar); font-weight: 400; margin-bottom: 0.5rem; }
+.price-card.feat .price-name { color: var(--parchment); }
+.price-from { font-size: 12px; color: var(--text-muted); margin-bottom: 2rem; }
+.price-card.feat .price-from { color: var(--mint-pale); opacity: 0.55; }
+.price-list { list-style: none; }
+.price-list li { font-size: 12px; color: var(--text-muted); padding: 0.6rem 0; border-bottom: 0.5px solid var(--parchment-dark); display: flex; align-items: center; gap: 10px; }
+.price-card.feat .price-list li { color: var(--mint-pale); border-bottom-color: rgba(200,230,220,0.15); opacity: 0.7; }
+.price-list li:last-child { border-bottom: none; }
+.price-list li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--mint); flex-shrink: 0; }
+.price-cta { margin-top: 2rem; display: block; text-align: center; }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress"></div>
+<nav id="nav" class="dark">
+  <a class="nav-logo" href="index.html"><span class="nav-wm"><span class="via">Via</span><span class="morocco">Morocco</span></span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="how-it-works.html" class="active">How it works</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="book.html" class="nav-cta">Plan your trip</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-pat"><svg width="100%" height="100%" viewBox="0 0 900 500"><defs><pattern id="pp" x="0" y="0" width="70" height="70" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="70" height="70" fill="none" stroke="#F0EBE0" stroke-width="0.35"/><rect x="17" y="17" width="36" height="36" fill="none" stroke="#F0EBE0" stroke-width="0.35" transform="rotate(45 35 35)"/></pattern></defs><rect width="900" height="500" fill="url(#pp)"/></svg></div>
+  <div class="page-hero-ov"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">The process</p>
+    <h1 class="page-title">Simple by<br><em>design.</em></h1>
+    <p class="page-sub">Three steps. One contact. No complexity on your end. We exist to remove every obstacle between you and a perfect Morocco journey.</p>
+  </div>
+</div>
+
+<section class="process reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">How it works</p><h2 class="sec-title">From first message<br><em>to final drop-off.</em></h2></div>
+    <p class="sec-intro">Here's exactly what happens when you contact ViaMorocco.</p>
+  </div>
+  <div class="proc-row reveal"><div class="proc-num">01</div><div class="proc-main"><h3>Tell us your route</h3><p>Where you're starting, where you're going, when, and how many people. A WhatsApp or email is enough. A real person reads it within 4 hours.</p><span class="proc-tag">Response within 4h</span></div><div><span class="proc-detail-label">What to tell us</span><ul class="proc-items"><li>Origin — city, hotel, or airport</li><li>Destination</li><li>Date and approximate time</li><li>Number of travelers</li><li>Any stops you'd like on the way</li></ul></div></div>
+  <div class="proc-row reveal"><div class="proc-num">02</div><div class="proc-main"><h3>We confirm everything</h3><p>Within 48 hours: confirmed booking, guide name and contact, vehicle details, pickup time, and every curated stop along your route. All in one clean document.</p><span class="proc-tag">Within 48h</span></div><div><span class="proc-detail-label">What you receive</span><ul class="proc-items"><li>Full trip confirmation</li><li>Guide name and direct WhatsApp</li><li>Vehicle type and plate number</li><li>All curated stops confirmed</li><li>Emergency contact — 24/7</li></ul></div></div>
+  <div class="proc-row reveal"><div class="proc-num">03</div><div class="proc-main"><h3>Your guide meets you</h3><p>Your guide is waiting — at arrivals, at your hotel, at your riad. From that moment, everything is taken care of. Your only job is to enjoy Morocco.</p><span class="proc-tag">Door-to-door</span></div><div><span class="proc-detail-label">During your journey</span><ul class="proc-items"><li>Guide meets you with name sign</li><li>Bags handled, AC on, water ready</li><li>Curated stops at your pace</li><li>24/7 WhatsApp support throughout</li></ul></div></div>
+</section>
+
+<section class="services reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">Services</p><h2 class="sec-title">Everything<br><em>included.</em></h2></div>
+    <p class="sec-intro">We don't do half-measures. If ViaMorocco is involved, it's fully handled.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc reveal rd1"><span class="svc-n">01 — Transfers</span><h3 class="svc-title">Private transfers</h3><p class="svc-desc">Door-to-door service in a private vehicle. Airport pickups, city-to-city, mountain routes, Sahara expeditions. Your driver, your schedule, no sharing.</p><ul class="svc-items"><li>All airports and cities covered</li><li>Flight tracking on airport pickups</li><li>4x4 for mountain and desert routes</li><li>Minivans for larger groups</li></ul></div>
+    <div class="svc reveal rd2"><span class="svc-n">02 — Tours</span><h3 class="svc-title">Guided tours</h3><p class="svc-desc">Private guided tours of medinas, kasbahs, souks, and natural wonders. Our guides are historians, storytellers, and locals who know every door worth opening.</p><ul class="svc-items"><li>Medina walking tours</li><li>Culinary and market tours</li><li>Historical and architectural tours</li><li>Photography-focused itineraries</li></ul></div>
+    <div class="svc reveal rd1"><span class="svc-n">03 — Curated stops</span><h3 class="svc-title">En-route experiences</h3><p class="svc-desc">Add stops to any transfer — UNESCO sites, hidden waterfalls, argan cooperatives, Berber villages. Turn a drive into the highlight of your trip.</p><ul class="svc-items"><li>14,000+ curated stops across Morocco</li><li>Guide narrates each stop</li><li>Flexible timing — stay as long as you like</li><li>Off-the-beaten-path options</li></ul></div>
+    <div class="svc reveal rd2"><span class="svc-n">04 — Full itinerary</span><h3 class="svc-title">Complete Morocco trips</h3><p class="svc-desc">Multi-city, multi-day Morocco itineraries. We handle every transfer, every guide, every accommodation recommendation, and every detail in between.</p><ul class="svc-items"><li>Custom day-by-day itinerary</li><li>All transfers and guides coordinated</li><li>Accommodation recommendations</li><li>24/7 concierge throughout</li></ul></div>
+  </div>
+</section>
+
+<section class="promises reveal" style="padding:6rem 3rem;">
+  <div class="sec-header" style="border-bottom-color:rgba(200,230,220,0.15);">
+    <div><p class="eyebrow" style="color:var(--mint);opacity:0.7;">Our promises</p><h2 class="sec-title" style="color:var(--parchment);">What you can<br><em>always count on.</em></h2></div>
+    <p class="sec-intro" style="color:var(--mint-pale);opacity:0.5;">Non-negotiable on every single trip.</p>
+  </div>
+  <div class="promises-grid">
+    <div class="promise reveal rd1"><div class="promise-title">100% private</div><p class="promise-desc">Every vehicle and every guide is exclusively yours. We never combine groups — not once, not ever.</p></div>
+    <div class="promise reveal rd2"><div class="promise-title">Always on time</div><p class="promise-desc">We track your flight. We know the roads. We are there when we say we will be, and we call if anything changes.</p></div>
+    <div class="promise reveal rd3"><div class="promise-title">Free cancellation</div><p class="promise-desc">Cancel up to 48 hours before departure with zero penalty. Travel plans change — flexibility is standard with ViaMorocco.</p></div>
+    <div class="promise reveal rd1"><div class="promise-title">No hidden fees</div><p class="promise-desc">The price you see is the price you pay. No fuel surcharges, no tolls added later, no surprises at drop-off.</p></div>
+    <div class="promise reveal rd2"><div class="promise-title">24/7 on-trip support</div><p class="promise-desc">Direct WhatsApp to our team while you're traveling. Real people, immediate responses, every day.</p></div>
+    <div class="promise reveal rd3"><div class="promise-title">No upselling</div><p class="promise-desc">Our guides don't take you to their cousin's shop. We recommend what's genuinely worth your time and money.</p></div>
+  </div>
+</section>
+
+<section class="pricing reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">Pricing</p><h2 class="sec-title">Built around<br><em>your trip.</em></h2></div>
+    <p class="sec-intro">Indicative starting points — every trip is priced around your specific needs.</p>
+  </div>
+  <div class="pricing-grid">
+    <div class="price-card reveal rd1"><span class="price-tag">Airport transfer</span><div class="price-name">City Transfer</div><div class="price-from">From €45 · Per trip</div><ul class="price-list"><li>Private vehicle</li><li>Flight tracking</li><li>Meet & greet at arrivals</li><li>Direct to your hotel or riad</li></ul><a href="book.html" class="btn-outline-cedar price-cta">Book this</a></div>
+    <div class="price-card feat reveal rd2"><span class="price-tag">Most popular</span><div class="price-name" style="color:var(--parchment);">Full Day Tour</div><div class="price-from" style="color:var(--mint-pale);opacity:0.55;">From €120 · Per day</div><ul class="price-list"><li>Private guide (8h)</li><li>All transfers included</li><li>Curated stops throughout</li><li>Flexible itinerary</li><li>24/7 support</li></ul><a href="book.html" class="btn-parchment price-cta">Book this</a></div>
+    <div class="price-card reveal rd3"><span class="price-tag">Multi-day</span><div class="price-name">Morocco Circuit</div><div class="price-from">From €950 · Per person</div><ul class="price-list"><li>Full custom itinerary</li><li>All private transfers</li><li>Guides at every stop</li><li>Accommodation advice</li><li>24/7 concierge</li></ul><a href="book.html" class="btn-outline-cedar price-cta">Plan this</a></div>
+  </div>
+</section>
+
+<section class="reveal" style="background:var(--mint-faint);padding:6rem 3rem;">
+  <div class="sec-header">
+    <div><p class="eyebrow">FAQ</p><h2 class="sec-title">Frequently asked<br><em>questions.</em></h2></div>
+    <p class="sec-intro">Still have questions? Just ask us directly.</p>
+  </div>
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do I pay upfront?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>No. You confirm first, and we agree on payment terms together. Most clients pay by bank transfer or card before departure. No surprise charges, ever.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I change my itinerary after booking?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>Yes — changes are free up to 48 hours before departure. During your trip, just WhatsApp us and we'll adapt in real time. Flexibility is how we operate.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What if my flight is delayed?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>We track your flight in real time. Your driver will know before you do — and will adjust their arrival time automatically. No extra charge for flight delays.</p></div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you operate 24 hours?<svg class="faq-icon" viewBox="0 0 18 18" fill="none"><path d="M4 7L9 12L14 7" stroke="#1A5C48" stroke-width="1" stroke-linecap="round"/></svg></button><div class="faq-a"><p>For transfers, yes — early morning flights, late-night arrivals, all covered. Our support team is available 24/7 via WhatsApp for any issues during your trip.</p></div></div>
+  </div>
+</section>
+
+<div class="cta-band reveal">
+  <div class="cta-band-bg"><svg width="100%" height="100%" viewBox="0 0 800 400"><defs><pattern id="cp" x="0" y="0" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M35 0L70 35L35 70L0 35Z" fill="none" stroke="#F0EBE0" stroke-width="0.3"/></pattern></defs><rect width="800" height="400" fill="url(#cp)"/></svg></div>
+  <div class="cta-band-inner">
+    <h2>Ready to book<br><em>your Morocco journey?</em></h2>
+    <p>Tell us your route. We respond within 4 hours.</p>
+    <div class="cta-band-btns"><a href="book.html" class="btn-mint">Plan your trip</a><a href="contact.html" class="btn-outline-parchment">Ask a question first</a></div>
+    <p class="cancel-note">Free cancellation · No upfront payment · 24/7 support</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-brand-name"><span class="via">Via</span><span class="morocco">Morocco</span></span><p>Private tours and transfers across Morocco. English-speaking guides, curated stops, door-to-door service.</p></div>
+    <div class="footer-col"><h4>Popular routes</h4><a href="destinations.html">CMN → Marrakech</a><a href="destinations.html">Marrakech → Sahara</a><a href="destinations.html">All destinations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About us</a><a href="how-it-works.html">How it works</a><a href="about.html">Our guides</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:hello@viamorocco.com">hello@viamorocco.com</a><a href="contact.html">WhatsApp</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 ViaMorocco. All rights reserved.</p><p>viamorocco.com</p></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

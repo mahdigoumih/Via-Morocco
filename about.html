@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — ViaMorocco</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.story { background: var(--parchment); }
+.story-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; }
+.story-text p { font-size: 14px; color: var(--text-muted); line-height: 2; margin-bottom: 1.5rem; }
+.story-visual { background: var(--cedar); aspect-ratio: 4/5; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.sv-pat { position: absolute; inset: 0; opacity: 0.08; }
+.sv-q { position: relative; z-index: 2; text-align: center; padding: 2.5rem; }
+.sv-q p { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-style: italic; color: var(--parchment); line-height: 1.5; }
+.sv-q cite { display: block; margin-top: 1rem; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mint-pale); opacity: 0.5; font-style: normal; }
+.stats-band { background: var(--cedar); padding: 5rem 3rem; }
+.stats-inner { display: grid; grid-template-columns: repeat(4,1fr); border: 0.5px solid rgba(200,230,220,0.15); }
+.stat-cell { padding: 2.5rem 2rem; border-right: 0.5px solid rgba(200,230,220,0.1); text-align: center; }
+.stat-cell:last-child { border-right: none; }
+.stat-n { font-family: 'Cormorant Garamond', serif; font-size: 48px; font-weight: 300; color: var(--parchment); display: block; line-height: 1; margin-bottom: 0.5rem; }
+.stat-l { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mint-pale); opacity: 0.5; }
+.values { background: var(--parchment-dark); }
+.values-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--parchment-deep); margin-top: 3.5rem; }
+.value { background: var(--parchment-dark); padding: 2.5rem 2rem; transition: background 0.3s; }
+.value:hover { background: var(--mint-faint); }
+.v-num { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 300; color: var(--cedar); opacity: 0.15; margin-bottom: 1rem; display: block; }
+.v-title { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--cedar); margin-bottom: 0.75rem; font-weight: 400; }
+.v-desc { font-size: 12px; color: var(--text-muted); line-height: 1.9; }
+.team { background: var(--parchment); }
+.team-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--parchment-deep); margin-top: 3.5rem; }
+.team-card { background: var(--parchment); padding: 2.5rem 2rem; }
+.team-av { width: 56px; height: 56px; background: var(--cedar); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-bottom: 1.25rem; }
+.team-av span { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: var(--parchment); font-weight: 300; }
+.team-name { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: var(--cedar); font-weight: 400; margin-bottom: 3px; }
+.team-role { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cedar-light); margin-bottom: 1rem; }
+.team-bio { font-size: 12px; color: var(--text-muted); line-height: 1.9; }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress"></div>
+<nav id="nav" class="dark">
+  <a class="nav-logo" href="index.html"><span class="nav-wm"><span class="via">Via</span><span class="morocco">Morocco</span></span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html" class="active">About</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="book.html" class="nav-cta">Plan your trip</a>
+</nav>
+
+<div class="page-hero">
+  <div class="page-hero-pat"><svg width="100%" height="100%" viewBox="0 0 900 500"><defs><pattern id="pp" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="80" height="80" fill="none" stroke="#F0EBE0" stroke-width="0.35"/><rect x="20" y="20" width="40" height="40" fill="none" stroke="#F0EBE0" stroke-width="0.35" transform="rotate(45 40 40)"/></pattern></defs><rect width="900" height="500" fill="url(#pp)"/></svg></div>
+  <div class="page-hero-ov"></div>
+  <div class="page-hero-content">
+    <p class="page-eyebrow">Our story</p>
+    <h1 class="page-title">Built on roads<br><em>we know by heart.</em></h1>
+    <p class="page-sub">ViaMorocco was born from years of driving, guiding, and living in Morocco — learning which routes are worth taking, which guides truly know their craft, and what makes a journey unforgettable.</p>
+  </div>
+</div>
+
+<section class="story reveal">
+  <div class="story-grid">
+    <div class="story-text">
+      <p class="eyebrow">Who we are</p>
+      <h2 class="sec-title" style="margin-bottom:2rem;">Not a booking platform.<br><em>A team of locals.</em></h2>
+      <p>ViaMorocco isn't an algorithm. It's a team of people who live in Morocco, travel Morocco constantly, and have spent years building relationships with the guides, drivers, and hosts who make extraordinary experiences possible.</p>
+      <p>We exist because we believe the best Morocco experiences can't be found through a search engine. They're found through trust, local knowledge, and genuine care for every client who travels with us.</p>
+      <p>Every transfer is private. Every guide is vetted. Every client has a direct line to us, 24 hours a day, throughout their trip.</p>
+      <a href="how-it-works.html" class="btn-outline-cedar" style="margin-top:1.5rem;">See how we work</a>
+    </div>
+    <div class="story-visual">
+      <svg class="sv-pat" viewBox="0 0 400 500"><defs><pattern id="sp" x="0" y="0" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M25 0L50 25L25 50L0 25Z" fill="none" stroke="#F0EBE0" stroke-width="0.4"/></pattern></defs><rect width="400" height="500" fill="url(#sp)"/></svg>
+      <div class="sv-q"><p>"The best Morocco experiences aren't on any map. They're in the hands of people who've been there a thousand times."</p><cite>— The ViaMorocco philosophy</cite></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-band reveal">
+  <div class="stats-inner">
+    <div class="stat-cell"><span class="stat-n">500+</span><span class="stat-l">Journeys completed</span></div>
+    <div class="stat-cell"><span class="stat-n">12</span><span class="stat-l">Destinations covered</span></div>
+    <div class="stat-cell"><span class="stat-n">48</span><span class="stat-l">Vetted local partners</span></div>
+    <div class="stat-cell"><span class="stat-n">5★</span><span class="stat-l">Average guest rating</span></div>
+  </div>
+</div>
+
+<section class="values reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">Our values</p><h2 class="sec-title">What we stand for.</h2></div>
+    <p class="sec-intro">Six principles behind every transfer and tour we operate.</p>
+  </div>
+  <div class="values-grid">
+    <div class="value reveal rd1"><span class="v-num">I</span><h3 class="v-title">Always private</h3><p class="v-desc">Every vehicle, every guide, every experience — exclusively yours. We never share groups. Not once, not ever.</p></div>
+    <div class="value reveal rd2"><span class="v-num">II</span><h3 class="v-title">Personally vetted</h3><p class="v-desc">Every guide and driver has been met, assessed, and approved by our team before they work with a single guest.</p></div>
+    <div class="value reveal rd3"><span class="v-num">III</span><h3 class="v-title">On your schedule</h3><p class="v-desc">We adapt to you. Early flight, late night, last-minute change — we're there. Flexibility is a standard, not an upgrade.</p></div>
+    <div class="value reveal rd1"><span class="v-num">IV</span><h3 class="v-title">Transparent pricing</h3><p class="v-desc">No hidden fees. No surprise surcharges. You see the price, you know what's included, and that's exactly what you pay.</p></div>
+    <div class="value reveal rd2"><span class="v-num">V</span><h3 class="v-title">Deep local knowledge</h3><p class="v-desc">Our team has collectively spent decades in Morocco. We know the roads, the people, the history, and the best time to visit every site.</p></div>
+    <div class="value reveal rd3"><span class="v-num">VI</span><h3 class="v-title">Always available</h3><p class="v-desc">24/7 WhatsApp support during your trip. Real people. Real responses. You are never alone on a ViaMorocco journey.</p></div>
+  </div>
+</section>
+
+<section class="team reveal">
+  <div class="sec-header">
+    <div><p class="eyebrow">The team</p><h2 class="sec-title">The people behind<br><em>your journey.</em></h2></div>
+    <p class="sec-intro">A small team. An enormous amount of time spent on Moroccan roads.</p>
+  </div>
+  <div class="team-grid">
+    <div class="team-card reveal rd1"><div class="team-av"><span>MB</span></div><div class="team-name">Mahdi Benali</div><div class="team-role">Founder & CEO</div><p class="team-bio">Born in Casablanca. Built ViaMorocco after years of frustration watching visitors miss the real Morocco. He drives every route himself before adding it to the platform.</p></div>
+    <div class="team-card reveal rd2"><div class="team-av" style="background:var(--cedar-mid);"><span>SA</span></div><div class="team-name">Sara Alami</div><div class="team-role">Head of Guides & Experiences</div><p class="team-bio">Former travel writer, 12 years guiding in Morocco. She personally vets every guide and has mapped every curated stop on the platform herself.</p></div>
+    <div class="team-card reveal rd3"><div class="team-av" style="background:var(--forest);"><span>YO</span></div><div class="team-name">Youssef Oujda</div><div class="team-role">Lead Guide — Sahara & South</div><p class="team-bio">Raised near the Atlas Mountains. Youssef has guided desert expeditions for 15 years and speaks five languages. Guests ask for him by name.</p></div>
+  </div>
+</section>
+
+<div class="cta-band reveal">
+  <div class="cta-band-bg"><svg width="100%" height="100%" viewBox="0 0 800 400"><defs><pattern id="cp" x="0" y="0" width="70" height="70" patternUnits="userSpaceOnUse"><path d="M35 0L70 35L35 70L0 35Z" fill="none" stroke="#F0EBE0" stroke-width="0.3"/></pattern></defs><rect width="800" height="400" fill="url(#cp)"/></svg></div>
+  <div class="cta-band-inner">
+    <h2>Ready to travel<br><em>Morocco your way?</em></h2>
+    <p>Tell us your route. We handle everything.</p>
+    <div class="cta-band-btns"><a href="book.html" class="btn-mint">Plan your trip</a><a href="contact.html" class="btn-outline-parchment">Get in touch</a></div>
+    <p class="cancel-note">Free cancellation · No upfront payment · 24/7 support</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-brand-name"><span class="via">Via</span><span class="morocco">Morocco</span></span><p>Private tours and transfers across Morocco. English-speaking guides, curated stops, door-to-door service.</p></div>
+    <div class="footer-col"><h4>Popular routes</h4><a href="destinations.html">CMN Airport → Marrakech</a><a href="destinations.html">Marrakech → Sahara</a><a href="destinations.html">Fès → Chefchaouen</a><a href="destinations.html">All destinations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About us</a><a href="how-it-works.html">How it works</a><a href="about.html">Our guides</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:hello@viamorocco.com">hello@viamorocco.com</a><a href="contact.html">WhatsApp</a><a href="contact.html">Instagram</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 ViaMorocco. All rights reserved.</p><p>viamorocco.com</p></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

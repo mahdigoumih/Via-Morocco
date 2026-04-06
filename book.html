@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan Your Trip — ViaMorocco</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.book-layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.book-left { background: var(--forest); padding: 9rem 4rem 5rem; position: relative; overflow: hidden; }
+.bl-pat { position: absolute; inset: 0; opacity: 0.06; }
+.bl-ov { position: absolute; inset: 0; background: linear-gradient(160deg,rgba(14,46,34,0.7),transparent); }
+.bl-content { position: relative; z-index: 2; }
+.bl-content h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(34px,4vw,52px); font-weight: 300; color: var(--parchment); line-height: 1.05; margin-bottom: 1.25rem; }
+.bl-content h1 em { font-style: italic; color: var(--mint-pale); }
+.bl-content > p { font-size: 13px; color: rgba(200,230,220,0.5); line-height: 1.9; margin-bottom: 2.5rem; max-width: 360px; }
+.trust-list { list-style: none; margin-bottom: 3rem; }
+.trust-list li { display: flex; align-items: center; gap: 12px; font-size: 12px; color: rgba(200,230,220,0.55); padding: 0.75rem 0; border-bottom: 0.5px solid rgba(77,184,138,0.08); }
+.trust-list li:last-child { border-bottom: none; }
+.trust-list li::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--mint); flex-shrink: 0; }
+.tm { background: rgba(77,184,138,0.06); border: 0.5px solid rgba(77,184,138,0.15); padding: 1.5rem; margin-bottom: 2rem; }
+.tm p { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-style: italic; color: var(--parchment); line-height: 1.6; margin-bottom: 0.75rem; }
+.tm cite { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mint-pale); opacity: 0.5; font-style: normal; }
+.channels { display: flex; flex-direction: column; gap: 10px; }
+.ch { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 0.5px solid rgba(77,184,138,0.15); text-decoration: none; font-size: 12px; transition: background 0.2s; color: var(--mint-pale); opacity: 0.55; }
+.ch:hover { background: rgba(77,184,138,0.06); opacity: 1; }
+.ch strong { font-weight: 400; color: rgba(240,235,224,0.8); }
+
+.book-right { background: var(--parchment); padding: 9rem 4rem 5rem; display: flex; flex-direction: column; }
+.br-header { margin-bottom: 2rem; }
+.br-header h2 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: var(--cedar); font-weight: 300; margin-bottom: 0.5rem; }
+.br-header p { font-size: 12px; color: var(--text-muted); }
+.form-group { margin-bottom: 1.25rem; }
+.form-label { display: block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cedar-light); margin-bottom: 6px; }
+.form-input, .form-select, .form-textarea { width: 100%; background: var(--parchment-dark); border: 0.5px solid var(--parchment-deep); color: var(--text-primary); font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 300; padding: 11px 14px; outline: none; transition: border-color 0.2s; appearance: none; }
+.form-input::placeholder, .form-textarea::placeholder { color: var(--parchment-deep); }
+.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--mint); background: var(--parchment); }
+.form-textarea { resize: vertical; min-height: 100px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-divider { margin: 2rem 0; border: none; border-top: 0.5px solid var(--parchment-dark); }
+.cb-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.cb { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text-muted); cursor: pointer; padding: 6px 12px; border: 0.5px solid var(--parchment-deep); transition: all 0.2s; }
+.cb:hover { border-color: var(--mint); color: var(--cedar); }
+.cb input { display: none; }
+.cb.checked { background: var(--mint-faint); border-color: var(--mint); color: var(--cedar); }
+.form-submit { width: 100%; background: var(--mint); color: var(--forest); border: none; padding: 16px; font-family: 'Jost', sans-serif; font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 500; cursor: pointer; transition: background 0.2s; margin-top: 1.5rem; }
+.form-submit:hover { background: var(--cedar-light); color: var(--parchment); }
+.form-note { font-size: 11px; color: var(--text-soft); line-height: 1.7; margin-top: 1rem; text-align: center; }
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progress"></div>
+<nav id="nav" class="dark">
+  <a class="nav-logo" href="index.html"><span class="nav-wm"><span class="via">Via</span><span class="morocco">Morocco</span></span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="destinations.html">Destinations</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="book.html" class="nav-cta" style="background:var(--mint-faint);color:var(--cedar);">Plan your trip</a>
+</nav>
+
+<div class="book-layout">
+  <div class="book-left">
+    <div class="bl-pat"><svg width="100%" height="100%" viewBox="0 0 500 900"><defs><pattern id="bp" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M30 0L60 30L30 60L0 30Z" fill="none" stroke="#F0EBE0" stroke-width="0.4"/></pattern></defs><rect width="500" height="900" fill="url(#bp)"/></svg></div>
+    <div class="bl-ov"></div>
+    <div class="bl-content">
+      <p class="page-eyebrow" style="margin-bottom:1.25rem;">Start here</p>
+      <h1>Plan your<br><em>Morocco journey.</em></h1>
+      <p>Tell us where you're going. We'll respond within 4 hours with a plan, a price, and everything you need to know.</p>
+      <ul class="trust-list">
+        <li>100% private — your group only, always</li>
+        <li>Response within 4 hours</li>
+        <li>Free cancellation up to 48h before</li>
+        <li>No upfront payment required</li>
+        <li>All transfers and tours covered</li>
+        <li>24/7 WhatsApp support during your trip</li>
+      </ul>
+      <div class="tm"><p>"Our guide met us at the airport — early flight and he was already there. Professional, warm, and incredibly knowledgeable. Best Morocco trip we've had."</p><cite>Heidi I. — CMN Airport → Marrakech</cite></div>
+      <div class="channels">
+        <a href="https://wa.me/212600000000" class="ch" target="_blank"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9z" stroke="#4DB88A" stroke-width="1"/><path d="M9 12s1 1.5 3 1.5 3-1.5 3-1.5" stroke="#4DB88A" stroke-width="1" stroke-linecap="round"/><circle cx="9.5" cy="9.5" r="0.5" fill="#4DB88A"/><circle cx="14.5" cy="9.5" r="0.5" fill="#4DB88A"/></svg><span>Prefer WhatsApp? <strong>Message us directly →</strong></span></a>
+        <a href="mailto:hello@viamorocco.com" class="ch"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><rect x="2" y="4" width="20" height="16" rx="1" stroke="#4DB88A" stroke-width="1"/><path d="M2 8l10 6 10-6" stroke="#4DB88A" stroke-width="1" stroke-linecap="round"/></svg><span>Email us at <strong>hello@viamorocco.com →</strong></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="book-right">
+    <div class="br-header"><h2>Your trip details</h2><p>No commitment. No payment. Just the start of a conversation.</p></div>
+    <form onsubmit="return false;">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">First name</label><input class="form-input" type="text" placeholder="Your first name"></div>
+        <div class="form-group"><label class="form-label">Last name</label><input class="form-input" type="text" placeholder="Your last name"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Email address</label><input class="form-input" type="email" placeholder="hello@youremail.com"></div>
+      <div class="form-group"><label class="form-label">WhatsApp number (optional)</label><input class="form-input" type="tel" placeholder="+1 555 000 0000"></div>
+      <hr class="form-divider">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">From (city, hotel, airport)</label><input class="form-input" type="text" placeholder="e.g. CMN Airport"></div>
+        <div class="form-group"><label class="form-label">To (city, hotel, airport)</label><input class="form-input" type="text" placeholder="e.g. Marrakech Medina"></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Travel date</label><input class="form-input" type="text" placeholder="DD / MM / YYYY"></div>
+        <div class="form-group"><label class="form-label">Number of travelers</label><select class="form-select"><option>Solo</option><option>2 people</option><option>3–4 people</option><option>5–8 people</option><option>9+ people</option></select></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Service needed</label>
+        <div class="cb-group">
+          <label class="cb" onclick="this.classList.toggle('checked')"><input type="checkbox">Transfer only</label>
+          <label class="cb" onclick="this.classList.toggle('checked')"><input type="checkbox">Guided tour</label>
+          <label class="cb" onclick="this.classList.toggle('checked')"><input type="checkbox">Add curated stops</label>
+          <label class="cb" onclick="this.classList.toggle('checked')"><input type="checkbox">Full itinerary</label>
+          <label class="cb" onclick="this.classList.toggle('checked')"><input type="checkbox">Not sure yet</label>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Additional details</label><textarea class="form-textarea" placeholder="Any specific stops, preferences, or questions? The more you share, the better we can help."></textarea></div>
+      <button class="form-submit" type="submit">Send my request → Response within 4h</button>
+      <p class="form-note">No payment required. No commitment. Just a conversation.</p>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><span class="footer-brand-name"><span class="via">Via</span><span class="morocco">Morocco</span></span><p>Private tours and transfers across Morocco. English-speaking guides, curated stops, door-to-door service.</p></div>
+    <div class="footer-col"><h4>Popular routes</h4><a href="destinations.html">CMN → Marrakech</a><a href="destinations.html">Marrakech → Sahara</a><a href="destinations.html">All destinations</a></div>
+    <div class="footer-col"><h4>Company</h4><a href="about.html">About us</a><a href="how-it-works.html">How it works</a></div>
+    <div class="footer-col"><h4>Contact</h4><a href="mailto:hello@viamorocco.com">hello@viamorocco.com</a><a href="contact.html">WhatsApp</a></div>
+  </div>
+  <div class="footer-bottom"><p>© 2025 ViaMorocco. All rights reserved.</p><p>viamorocco.com</p></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
